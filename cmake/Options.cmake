@@ -10,10 +10,6 @@ endfunction()
 function(update_config)
     init_config_directory()
 
-    if (NOT IS_WIN AND USING_DWARF_4)
-        add_compile_definitions(-gdwarf-4)
-    endif ()
-
     if (ENABLE_VERBOSE)
         set(CMAKE_VERBOSE_MAKEFILE ON CACHE STRING "VERBOSE BUILD" FORCE)
     else ()

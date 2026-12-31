@@ -25,7 +25,7 @@ endfunction()
 
 function(_make_test_executable TEST_NAME SOURCE_LIST)
     add_executable(${TEST_NAME} ${SOURCE_LIST})
-    target_link_libraries(${TEST_NAME} PRIVATE KsGTest)
+    target_link_libraries(${TEST_NAME} PRIVATE Kosma::BuildOptions KsGTest)
 endfunction()
 
 function(_add_to_all_tests SOURCE_LIST)

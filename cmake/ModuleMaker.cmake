@@ -24,6 +24,8 @@ function(make_module MODULE_NAME)
     target_include_directories(${MODULE_NAME} PUBLIC ${PUBLIC_DIR})
 
     target_include_directories(${MODULE_NAME} PRIVATE ${PRIVATE_DIR})
+
+    target_link_libraries(${MODULE_NAME} PRIVATE Kosma::BuildOptions)
 endfunction()
 
 function(make_module_under_level MODULE_NAME)
@@ -42,8 +44,9 @@ endfunction()
 # ---- Private Functions ----
 
 function(_add_interface_library MODULE_NAME DIR)
-    add_library(${MODULE_NAME} INTERFACE ${DIR})
-    set_target_properties(${MODULE_NAME} PROPERTIES HEADER_ONLY ON)
+    add_library(${MODULE_NAME} INTERFACE)
+    target_include_directories(${MODULE_NAME} INTERFACE ${DIR})
+    target_link_libraries(${MODULE_NAME} INTERFACE Kosma::BuildOptions)
 endfunction()
 
 function(_find_folder FOLDER_NAME FOLDER_PATH)
@@ -85,8 +88,9 @@ function(_make_library_from_sources MODULE_NAME SOURCE_FILES)
 endfunction()
 
 function(_config_compile_definitions MODULE_NAME)
-    if (IS_WIN AND (IS_MSVC OR IS_MSVC_LIKE))
-        target_compile_definitions(${MODULE_NAME} PRIVATE BUILDING_DLL)
+    # Consumers need BUILDING_DLL to select dllimport when linking shared libraries on Windows.
+    if (NOT BUILD_STATIC AND IS_WIN AND (IS_MSVC OR IS_MSVC_LIKE))
+        target_compile_definitions(${MODULE_NAME} PUBLIC BUILDING_DLL)
     endif ()
 
     _convert_pascal_to_upper_snake(${MODULE_NAME} SNACK_MODULE_NAME)

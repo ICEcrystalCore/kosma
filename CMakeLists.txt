@@ -1,8 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-set(CMAKE_CXX_STANDARD 20)
-
-option(BUILD_TESTS "Build tests" ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(cmake/LoadCMakeScripts.cmake)
 
@@ -17,6 +15,8 @@ init_env_vars()
 declare_options()
 
 update_config()
+
+setup_build_options()
 
 set_global_output_directory(Output)
 
