@@ -6,7 +6,8 @@
 #define KOSMA_KSOPTIONAL_H
 
 #include <optional>
-#include <stdexcept>
+
+#include "utility/KSAssert.h"
 
 namespace Kosma::Core {
 
@@ -79,20 +80,16 @@ public:
     // Check if the value exists
     bool hasValue() const { return m_hasValue; }
 
-    // Get the stored value, throws exception if no value
+    // Get the stored value, aborts if no value
     T& value()
     {
-        if (!m_hasValue) {
-            throw std::runtime_error("No value present");
-        }
+        KS_CHECK(m_hasValue, "Optional::value: no value present");
         return *reinterpret_cast<T*>(&m_storage);
     }
 
     const T& value() const
     {
-        if (!m_hasValue) {
-            throw std::runtime_error("No value present");
-        }
+        KS_CHECK(m_hasValue, "Optional::value: no value present");
         return *reinterpret_cast<const T*>(&m_storage);
     }
 

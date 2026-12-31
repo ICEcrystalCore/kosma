@@ -14,7 +14,7 @@ using namespace Kosma::Core;
 //     EXPECT_EQ(sv.size(), 6);
 //     EXPECT_EQ(sv[0], 'a');
 //     EXPECT_EQ(sv.at(1), 'b');
-//     EXPECT_THROW(sv.at(100), std::out_of_range);
+//     EXPECT_DEATH((void)sv.at(100), "StringView::at");
 //     StringView sv2 = sv.substr(2, 3);
 //     EXPECT_EQ(sv2, StringView("cde", 3));
 //     sv2.remove_prefix(1);

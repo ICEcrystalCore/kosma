@@ -5,7 +5,10 @@
 #ifndef KOSMA_KSSTRINGVIEW_H
 #define KOSMA_KSSTRINGVIEW_H
 
+#include <iterator>
+
 #include "string/KSChar.h"
+#include "utility/KSAssert.h"
 
 namespace Kosma::Core {
 
@@ -68,8 +71,7 @@ public:
 
     const Char& at(size_t pos) const
     {
-        if (pos >= m_size)
-            throw std::out_of_range("StringView::at");
+        KS_CHECK(pos < m_size, "StringView::at: index out of range");
         return m_data[pos];
     }
 
@@ -90,8 +92,7 @@ public:
 
     StringView substr(size_t pos, size_t n = kNotFound) const
     {
-        if (pos > m_size)
-            throw std::out_of_range("StringView::substr");
+        KS_CHECK(pos <= m_size, "StringView::substr: position out of range");
         if (n == kNotFound || pos + n > m_size)
             n = m_size - pos;
         return {m_data + pos, n};

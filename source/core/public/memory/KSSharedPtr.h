@@ -281,12 +281,7 @@ template<typename T, typename... Args>
 SharedPtr<T> makeShared(Args&&... args)
 {
     auto* block = new detail::ControlBlockInline<T>();
-    try {
-        new (block->get()) T(std::forward<Args>(args)...);
-    } catch (...) {
-        delete block;
-        throw;
-    }
+    new (block->get()) T(std::forward<Args>(args)...);
     return SharedPtr<T>(static_cast<detail::ControlBlock*>(block), block->get());
 }
 

@@ -72,7 +72,7 @@ TEST(StringTest, ElementAccess)
     EXPECT_EQ(s.at(1), 'e');
     s[0] = 'H';
     EXPECT_EQ(s[0], 'H');
-    EXPECT_THROW(s.at(100), std::out_of_range);
+    EXPECT_DEATH((void)s.at(100), "String::at");
 }
 
 TEST(StringTest, Modifiers)

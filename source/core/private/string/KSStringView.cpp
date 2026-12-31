@@ -1,7 +1,6 @@
 #include "string/KSStringView.h"
 
 #include <algorithm>
-#include <stdexcept>
 
 #include "string/KSString.h"
 #include "string/KSStringUtils.h"

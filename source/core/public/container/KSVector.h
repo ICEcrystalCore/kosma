@@ -5,8 +5,15 @@
 #ifndef KOSMA_KSVECTOR_H
 #define KOSMA_KSVECTOR_H
 
+#include <algorithm>
+#include <cstddef>
 #include <initializer_list>
-#include <vector>
+#include <iterator>
+#include <new>
+#include <type_traits>
+#include <utility>
+
+#include "utility/KSAssert.h"
 
 namespace Kosma::Core {
 

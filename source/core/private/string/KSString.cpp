@@ -4,8 +4,11 @@
 
 #include "string/KSString.h"
 
-#include "string/codec/KSCharsetCodec.h"
+#include <cstring>
+
 #include "string/KSStringUtils.h"
+#include "string/codec/KSCharsetCodec.h"
+#include "utility/KSAssert.h"
 
 namespace Kosma::Core {
 
@@ -241,15 +244,13 @@ const Char& String::operator[](size_t pos) const
 
 Char& String::at(size_t pos)
 {
-    if (pos >= length())
-        throw std::out_of_range("String::at");
+    KS_CHECK(pos < length(), "String::at: index out of range");
     return getData()[pos];
 }
 
 const Char& String::at(size_t pos) const
 {
-    if (pos >= length())
-        throw std::out_of_range("String::at");
+    KS_CHECK(pos < length(), "String::at: index out of range");
     return getData()[pos];
 }
 
@@ -437,8 +438,7 @@ String& String::insert(size_t pos, const U32Char* s)
 
 String& String::insert(size_t pos, const Char* s, size_t n)
 {
-    if (pos > length())
-        throw std::out_of_range("String::insert");
+    KS_CHECK(pos <= length(), "String::insert: position out of range");
     size_t oldLen = length();
     resize(oldLen + n);
     std::memmove(getData() + pos + n, getData() + pos, (oldLen - pos) * sizeof(Char));
@@ -453,8 +453,7 @@ String& String::insert(size_t pos, const CChar* s, size_t n)
 
 String& String::insert(size_t pos, const U8Char* s, size_t n)
 {
-    if (pos > length())
-        throw std::out_of_range("String::insert");
+    KS_CHECK(pos <= length(), "String::insert: position out of range");
     auto [u16, u16Len] = toU16({s, n});
     size_t oldLen = length();
     resize(oldLen + n);
@@ -470,8 +469,7 @@ String& String::insert(size_t pos, const U16Char* s, size_t n)
 
 String& String::insert(size_t pos, const U32Char* s, size_t n)
 {
-    if (pos > length())
-        throw std::out_of_range("String::insert");
+    KS_CHECK(pos <= length(), "String::insert: position out of range");
     auto [u16, u16Len] = toU16({s, n});
     size_t oldLen = length();
     resize(oldLen + u16Len);
@@ -482,8 +480,7 @@ String& String::insert(size_t pos, const U32Char* s, size_t n)
 
 String& String::erase(size_t pos, size_t len)
 {
-    if (pos > length())
-        throw std::out_of_range("String::erase");
+    KS_CHECK(pos <= length(), "String::erase: position out of range");
     if (len == kNotFound || pos + len > length())
         len = length() - pos;
     std::memmove(getData() + pos, getData() + pos + len, (length() - pos - len) * sizeof(Char));
@@ -500,8 +497,7 @@ String& String::replace(size_t pos, size_t len, const String& str)
 
 String String::substr(size_t pos, size_t len) const
 {
-    if (pos > length())
-        throw std::out_of_range("String::substr");
+    KS_CHECK(pos <= length(), "String::substr: position out of range");
     if (len == kNotFound || pos + len > length())
         len = length() - pos;
     return {getData() + pos, len};

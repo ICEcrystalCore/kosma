@@ -1,11 +1,6 @@
 #pragma once
 
-#include <algorithm>
-#include <iterator>
-#include <new>
-#include <stdexcept>
-#include <type_traits>
-#include <utility>
+// Standard headers are included in KSVector.h before opening namespace Kosma::Core.
 
 template<typename T>
 Vector<T>::Vector()
@@ -121,25 +116,13 @@ void Vector<T>::reserve(size_t newCapacity)
         return;
 
     T* newData = static_cast<T*>(::operator new(sizeof(T) * newCapacity));
-    size_t i = 0;
-    try {
-        for (; i < m_size; ++i) {
-            if constexpr (std::is_nothrow_move_constructible_v<T>
-                          || !std::is_copy_constructible_v<T>) {
-                new (newData + i) T(std::move(m_data[i]));
-            } else {
-                new (newData + i) T(m_data[i]);
-            }
+    for (size_t i = 0; i < m_size; ++i) {
+        if constexpr (std::is_nothrow_move_constructible_v<T>
+                      || !std::is_copy_constructible_v<T>) {
+            new (newData + i) T(std::move(m_data[i]));
+        } else {
+            new (newData + i) T(m_data[i]);
         }
-    } catch (...) {
-        // destroy any constructed in newData
-        if (!std::is_trivially_destructible_v<T>) {
-            for (size_t j = 0; j != i; ++j) {
-                newData[j].~T();
-            }
-        }
-        ::operator delete(static_cast<void*>(newData));
-        throw;
     }
 
     // destroy old elements and deallocate old storage
@@ -192,24 +175,13 @@ void Vector<T>::shrinkToFit()
     }
 
     T* newData = static_cast<T*>(::operator new(sizeof(T) * m_size));
-    size_t i = 0;
-    try {
-        for (; i < m_size; ++i) {
-            if constexpr (std::is_nothrow_move_constructible_v<T>
-                          || !std::is_copy_constructible_v<T>) {
-                new (newData + i) T(std::move(m_data[i]));
-            } else {
-                new (newData + i) T(m_data[i]);
-            }
+    for (size_t i = 0; i < m_size; ++i) {
+        if constexpr (std::is_nothrow_move_constructible_v<T>
+                      || !std::is_copy_constructible_v<T>) {
+            new (newData + i) T(std::move(m_data[i]));
+        } else {
+            new (newData + i) T(m_data[i]);
         }
-    } catch (...) {
-        if (!std::is_trivially_destructible_v<T>) {
-            for (size_t j = 0; j != i; ++j) {
-                newData[j].~T();
-            }
-        }
-        ::operator delete(static_cast<void*>(newData));
-        throw;
     }
 
     if (m_data) {
@@ -264,18 +236,14 @@ void Vector<T>::assign(std::initializer_list<T> init)
 template<typename T>
 Vector<T>::reference Vector<T>::at(size_t idx)
 {
-    if (idx >= m_size) {
-        throw std::out_of_range("Index out of range");
-    }
+    KS_CHECK(idx < m_size, "Vector::at: index out of range");
     return m_data[idx];
 }
 
 template<typename T>
 Vector<T>::const_reference Vector<T>::at(size_t idx) const
 {
-    if (idx >= m_size) {
-        throw std::out_of_range("Index out of range");
-    }
+    KS_CHECK(idx < m_size, "Vector::at: index out of range");
     return m_data[idx];
 }
 
