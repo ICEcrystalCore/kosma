@@ -6,8 +6,6 @@ function(run_conan_install)
     endif ()
     message(STATUS "Conan found: ${CONAN_CMD}")
 
-    set(PKG_MGR "conan" CACHE STRING "Package manager to use")
-
     # 2. 确保 default profile 存在，否则执行 profile detect
     execute_process(
             COMMAND ${CONAN_CMD} profile path default
