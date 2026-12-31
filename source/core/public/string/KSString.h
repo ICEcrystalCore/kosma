@@ -5,6 +5,9 @@
 #ifndef KOSMA_KSSTRING_H
 #define KOSMA_KSSTRING_H
 
+#include <cstdint>
+#include <utility>
+
 #include "KsCoreAPI.h"
 #include "string/KSChar.h"
 #include "string/KSStringView.h"

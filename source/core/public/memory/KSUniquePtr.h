@@ -5,6 +5,7 @@
 #ifndef KOSMA_KSUNIQUEPTR_H
 #define KOSMA_KSUNIQUEPTR_H
 
+#include <cstddef>
 #include <memory>
 
 #include "utility/KSCompressedPair.h"
@@ -19,7 +20,7 @@ public:
     {
     }
 
-    UniquePtr(nullptr_t)
+    UniquePtr(std::nullptr_t)
         : UniquePtr(nullptr)
     {
     }
@@ -90,7 +91,7 @@ public:
     {
     }
 
-    UniquePtr(nullptr_t)
+    UniquePtr(std::nullptr_t)
         : UniquePtr()
     {
     }

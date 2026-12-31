@@ -4,6 +4,8 @@
 
 #include "KSModuleManagerImpl.h"
 
+#include "KSLoopChecker.h"
+
 namespace Kosma::Core {
 
 bool ModuleManager::Impl::registerFactory(Module::Factory::Ptr factory)

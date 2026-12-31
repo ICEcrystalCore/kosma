@@ -5,6 +5,7 @@
 #include "string/KSStringUtils.h"
 
 #include <algorithm>
+#include <cstring>
 
 namespace Kosma::Core {
 

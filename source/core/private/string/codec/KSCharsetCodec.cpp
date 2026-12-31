@@ -4,6 +4,8 @@
 
 #include "string/codec/KSCharsetCodec.h"
 
+#include <cstring>
+
 #include "unicode/ucnv.h"
 #include "unicode/ustring.h"
 #include "unicode/utypes.h"
